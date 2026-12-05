@@ -31,5 +31,7 @@ P is newer to Python: prefer clear, short, well-commented code.
 
 ## Status (update in every PR)
 - [x] Day 1 (S): repo skeleton, returns.py + tests, CI
-- [ ] Day 1 (P): download + cache script, ticker check report (moved to 6 Dec)
+- [x] Day 1 (S, covering for P): data.py download + cache + load_prices, tests. All 11 tickers OK.
+- [ ] P (6 Dec): review data/download PR; ticker check report. Investigate why ^NSEI
+      has 20 fewer rows than the Indian stocks.
 - [ ] Day 2: volatility lesson; S: panel format; P: EDA notebook
