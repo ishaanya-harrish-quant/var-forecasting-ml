@@ -10,13 +10,15 @@
 ## Project
 var-forecasting-ml (package `varlab`): forecast 1-day Value-at-Risk and Expected
 Shortfall for 11 equities, comparing classical models (historical, normal, EWMA,
-GARCH/GJR-t) with ML quantile models (LightGBM quantile, QRF). Evaluated with
-Kupiec and Christoffersen backtests and pinball loss.
+filtered historical simulation, GARCH/GJR-t) with ML quantile models (LightGBM
+quantile, raw and EWMA-filtered; possibly QRF). Evaluated with hit rates,
+Kupiec and Christoffersen backtests, and pinball loss.
+Central question: when does ML add value to tail-risk forecasting?
 Part 1 of 2; part 2 (ml-strategy-backtest) uses these vol forecasts for sizing.
 
 ## Team
-- Ishaanya (S): walk-forward harness, features, ML models, CI, packaging
-- Harrish (H): data checks, EDA, classical VaR models, GARCH, VaR backtests
+- Ishaanya (S): walk-forward harness, features, ML models, FHS, scoring, CI, packaging
+- Harrish (H): data checks and cleaning, EDA, classical VaR models, GARCH, VaR backtests
 Both are beginners in finance, learning as we go. H is newer to Python.
 
 ## How to help us (instructions for Claude)
@@ -43,6 +45,8 @@ Both are beginners in finance, learning as we go. H is newer to Python.
 - Code in src/varlab/, tests in tests/, raw data in data/ (gitignored)
 - Every function that touches dates needs a test
 - Work on branches, merge via pull request with 1 approval; CI (ruff + pytest) must pass
+- Every model variant evaluated goes in docs/trials.md, with any success rule
+  decided BEFORE seeing the result
 
 ## Working style
 Our free time is unpredictable, so we work from task queues, not a fixed calendar.
@@ -53,18 +57,34 @@ Project 2's design is not final yet (possibly a cross-sectional NIFTY 100 versio
 Lessons done: returns and stylized facts; volatility, rolling and EWMA;
 VaR, Expected Shortfall, what makes a VaR model good (hit count, no clustering).
 
+Key finding so far (^NSEI, 2016-2025, docs/trials.md): filtered historical
+simulation (EWMA x empirical tail) hits 5.07/2.39/1.30% vs expected 5/2.5/1%,
+passing Kupiec at 99%. Default LightGBM overshoots (2.5-2.6% at 99%) because
+forecast noise adds hits; heavily regularised LightGBM fixes that (1.34%).
+Pinball loss: calm LightGBM slightly better than FHS at 95/97.5%, FHS better at
+99%. Next: confirm on all 11 tickers after the data-cleaning fix.
+
 Done:
 - [x] S: repo skeleton, returns.py + tests, CI, branch protection
 - [x] S: data.py (download, cache, load_prices) + tests; all 11 tickers OK
 - [x] H: laptop setup; reviewed data.py PR
+- [x] S: walk-forward harness (VaRModel interface, one-step-ahead loop, panel format)
+- [x] S: ML features (lagged returns, realised/EWMA vol, drawdown, range) + truncation test
+- [x] S: LightGBM quantile VaR, raw and EWMA-filtered (trials 2-3)
+- [x] H: ticker check report. ^NSEI's 20 fewer rows = 18 days missing from Yahoo's
+      index data + 2 fake zero-volume rows in Indian stocks (2014 Mumbai election
+      holidays); MOWI has one bad price on 2012-06-21
+- [x] S: FHS as a VaRModel class (reproduces trial 4 exactly)
+- [x] S: trial 5, heavily regularised LightGBM (tie with FHS on hit rate)
+- [x] S: scoring.py, hit rate + pinball loss summary (trial 6)
 
 S queue:
-- [ ] Walk-forward harness (VaRModel interface, one-step-ahead loop) incl. panel helpers
-- [ ] ML features; LightGBM quantile; QRF
+- [ ] All-11-ticker comparison script (after H's data-cleaning fix is merged)
+- [ ] Quantile Regression Forest (decide after the 11-ticker results)
 
 H queue:
-- [ ] Ticker check report (why does ^NSEI have 20 fewer rows than Indian stocks?)
+- [ ] Data-cleaning fix: drop zero-volume stock rows; KNOWN_BAD_ROWS (in progress)
 - [ ] EDA notebook (stylized facts: histogram vs normal, QQ plot, ACF of r and r^2)
-- [ ] Historical VaR (250/500-day), normal VaR, EWMA VaR
+- [ ] Historical VaR (250/500-day), normal VaR, EWMA-normal VaR as VaRModel classes
 - [ ] GARCH lesson, then GARCH/GJR with Student-t
 - [ ] Kupiec and Christoffersen tests
