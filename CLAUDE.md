@@ -84,7 +84,9 @@ S queue:
       (taken over from H). Finding: vol-tracking models beat fixed-window models
       by 15-25% on pinball; historical-500 has the best 99% hit rate but the worst
       pinball, so hit rate alone misleads (trials 7-10)
-- [ ] All-11-ticker comparison script (after H's data-cleaning fix is merged)
+- [x] All-11-ticker comparison script (varlab/compare.py): caches forecasts,
+      builds results tables. NOT YET RUN: waiting for H's data-cleaning fix
+- [ ] Run python -m varlab.compare after the cleaning fix (~1 hour)
 - [x] Quantile Regression Forest (filtered). Not an improvement: worse than calm
       LightGBM at 95/97.5% and FHS at 99% (trial 11)
 
