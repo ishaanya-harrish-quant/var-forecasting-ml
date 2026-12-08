@@ -60,12 +60,12 @@ Project 2 (ML strategy) follows Project 1; its design is not final yet
 Lessons done: returns and stylized facts; volatility, rolling and EWMA;
 VaR, Expected Shortfall, what makes a VaR model good (hit count, no clustering).
 
-Key finding so far (^NSEI, 2016-2025, docs/trials.md): filtered historical
-simulation (EWMA x empirical tail) hits 5.07/2.39/1.30% vs expected 5/2.5/1%,
-passing Kupiec at 99%. Default LightGBM overshoots (2.5-2.6% at 99%) because
-forecast noise adds hits; heavily regularised LightGBM fixes that (1.34%).
-Pinball loss: calm LightGBM slightly better than FHS at 95/97.5%, FHS better at
-99%. Next: confirm on all 11 tickers after the data-cleaning fix.
+Main result (11 tickers, 2016-2025, trial 12): filtered historical simulation (FHS)
+is best or tied-best at every VaR level, with avg hit rates 4.96/2.48/1.07%.
+Regularised LightGBM matches it (pinball within ±1%) but doesn't beat it; QRF is
+1-6% worse. EWMA-normal ties FHS at 95/97.5% but is 2.7% worse at 99% (fat tails).
+Fixed-window models are 4-15% worse, more so further into the tail. Still to add:
+Kupiec/Christoffersen tests (H) and GARCH-t.
 
 Done:
 - [x] S: repo skeleton, returns.py + tests, CI, branch protection
@@ -88,7 +88,7 @@ S queue:
       pinball, so hit rate alone misleads (trials 7-10)
 - [x] All-11-ticker comparison script (varlab/compare.py): caches forecasts,
       builds results tables. NOT YET RUN: waiting for H's data-cleaning fix
-- [ ] Run python -m varlab.compare after the cleaning fix (~1 hour)
+- [x] Ran python -m varlab.compare: results/tables/all_results.csv (trial 12)
 - [x] Quantile Regression Forest (filtered). Not an improvement: worse than calm
       LightGBM at 95/97.5% and FHS at 99% (trial 11)
 - [x] S: EDA notebook (01_stylized_facts.ipynb, figures in results/figures/), swapped
