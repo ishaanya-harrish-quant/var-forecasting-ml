@@ -23,7 +23,7 @@ def download(tickers=TICKERS, start="2010-01-01", end="2026-01-01", folder=RAW_D
     `end` is exclusive, so end="2026-01-01" gives data up to 31 Dec 2025.
     auto_adjust=True rescales old prices for splits and dividends.
     """
-    import yfinance as yf  # imported here so tests don't need internet access
+    import yfinance as yf  # only needed to download; tests and load_prices skip it
 
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
