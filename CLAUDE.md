@@ -1,5 +1,12 @@
 # CLAUDE.md: project context for AI assistants
 
+## Rules for editing this file
+- Design decisions, task order and ownership change ONLY when the humans paste in
+  new text from their planning chat. Do not edit those sections yourself.
+- When a task is finished, update the Status section in the same PR: tick the box
+  and add a one-line note. Nothing else.
+- If code or instructions conflict with this file, stop and ask the humans.
+
 ## Project
 var-forecasting-ml (package `varlab`): forecast 1-day Value-at-Risk and Expected
 Shortfall for 11 equities, comparing classical models (historical, normal, EWMA,
@@ -9,9 +16,17 @@ Part 1 of 2; part 2 (ml-strategy-backtest) uses these vol forecasts for sizing.
 
 ## Team
 - Ishaanya (S): walk-forward harness, features, ML models, CI, packaging
-- Harrish (P): data download/cleaning, EDA, classical models, VaR backtests
-Both: beginners in finance, learning as we go. Explain finance concepts simply.
-P is newer to Python: prefer clear, short, well-commented code.
+- Harrish (H): data checks, EDA, classical VaR models, GARCH, VaR backtests
+Both are beginners in finance, learning as we go. H is newer to Python.
+
+## How to help us (instructions for Claude)
+- We are learning. Before writing code, briefly explain the approach and the finance idea.
+- Keep changes small: one function or one file at a time. No large rewrites.
+- After each change, explain what each important line does, especially any
+  shift / rolling / fit / date logic, and why it can't see future data.
+- Never edit or delete a test just to make it pass. If a test fails, explain why.
+- For finance maths (VaR, GARCH, backtests, metrics), show the formula and a
+  tiny worked example alongside the code.
 
 ## Fixed design decisions
 - Tickers: ^NSEI, RELIANCE.NS, HDFCBANK.NS, INFY.NS, TCS.NS, ICICIBANK.NS,
@@ -27,11 +42,29 @@ P is newer to Python: prefer clear, short, well-commented code.
 ## Conventions
 - Code in src/varlab/, tests in tests/, raw data in data/ (gitignored)
 - Every function that touches dates needs a test
-- Work on branches, merge via pull request, CI (ruff + pytest) must pass
+- Work on branches, merge via pull request with 1 approval; CI (ruff + pytest) must pass
 
-## Status (update in every PR)
-- [x] Day 1 (S): repo skeleton, returns.py + tests, CI
-- [x] Day 1 (S, covering for P): data.py download + cache + load_prices, tests. All 11 tickers OK.
-- [ ] P (6 Dec): review data/download PR; ticker check report. Investigate why ^NSEI
-      has 20 fewer rows than the Indian stocks.
-- [ ] Day 2: volatility lesson; S: panel format; P: EDA notebook
+## Working style
+Our free time is unpredictable, so we work from task queues, not a fixed calendar.
+Checkpoints: Project 1 finished by 18 Dec 2026; Project 2 by 4 Jan 2027.
+Project 2's design is not final yet (possibly a cross-sectional NIFTY 100 version).
+
+## Status
+Lessons done: returns and stylized facts; volatility, rolling and EWMA;
+VaR, Expected Shortfall, what makes a VaR model good (hit count, no clustering).
+
+Done:
+- [x] S: repo skeleton, returns.py + tests, CI, branch protection
+- [x] S: data.py (download, cache, load_prices) + tests; all 11 tickers OK
+- [x] H: laptop setup; reviewed data.py PR
+
+S queue:
+- [ ] Walk-forward harness (VaRModel interface, one-step-ahead loop) incl. panel helpers
+- [ ] ML features; LightGBM quantile; QRF
+
+H queue:
+- [ ] Ticker check report (why does ^NSEI have 20 fewer rows than Indian stocks?)
+- [ ] EDA notebook (stylized facts: histogram vs normal, QQ plot, ACF of r and r^2)
+- [ ] Historical VaR (250/500-day), normal VaR, EWMA VaR
+- [ ] GARCH lesson, then GARCH/GJR with Student-t
+- [ ] Kupiec and Christoffersen tests
