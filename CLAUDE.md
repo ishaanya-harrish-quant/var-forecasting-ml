@@ -49,9 +49,10 @@ Both are beginners in finance, learning as we go. H is newer to Python.
   decided BEFORE seeing the result
 
 ## Working style
-Our free time is unpredictable, so we work from task queues, not a fixed calendar.
-Checkpoints: Project 1 finished by 18 Dec 2026; Project 2 by 4 Jan 2027.
-Project 2's design is not final yet (possibly a cross-sectional NIFTY 100 version).
+Our free time is unpredictable (exams 18-31 Dec, college from 4 Jan), so we work
+from task queues with no hard deadlines and continue into January and beyond.
+Project 2 (ML strategy) follows Project 1; its design is not final yet
+(possibly a cross-sectional NIFTY 100 version).
 
 ## Status
 Lessons done: returns and stylized facts; volatility, rolling and EWMA;
@@ -79,12 +80,18 @@ Done:
 - [x] S: scoring.py, hit rate + pinball loss summary (trial 6)
 
 S queue:
+- [x] Classical models as VaRModel classes: historical 250/500, normal, EWMA-normal
+      (taken over from H). Finding: vol-tracking models beat fixed-window models
+      by 15-25% on pinball; historical-500 has the best 99% hit rate but the worst
+      pinball, so hit rate alone misleads (trials 7-10)
 - [ ] All-11-ticker comparison script (after H's data-cleaning fix is merged)
-- [ ] Quantile Regression Forest (decide after the 11-ticker results)
+- [ ] Quantile Regression Forest
 
 H queue:
 - [ ] Data-cleaning fix: drop zero-volume stock rows; KNOWN_BAD_ROWS (in progress)
 - [ ] EDA notebook (stylized facts: histogram vs normal, QQ plot, ACF of r and r^2)
-- [ ] Historical VaR (250/500-day), normal VaR, EWMA-normal VaR as VaRModel classes
 - [ ] GARCH lesson, then GARCH/GJR with Student-t
 - [ ] Kupiec and Christoffersen tests
+
+To understand later (catch-up lessons before CV/interviews):
+- (add items here as we skip them)
