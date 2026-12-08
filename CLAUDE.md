@@ -38,6 +38,8 @@ Both are beginners in finance, learning as we go. H is newer to Python.
 - Log returns for risk models. Returns computed per asset on its own calendar;
   never forward-fill prices across holidays.
 - A forecast for day t+1 may only use data up to the close of day t.
+- Data cleaning: drop zero-volume rows for stocks (not indices); drop verified bad
+  rows listed in KNOWN_BAD_ROWS (data.py). Never auto-filter large returns.
 
 ## Conventions
 - Code in src/varlab/, tests in tests/, raw data in data/ (gitignored)
