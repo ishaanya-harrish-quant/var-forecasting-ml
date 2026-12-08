@@ -2,9 +2,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from varlab.features import make_features
 from varlab.models.ml_quantile import LGBMFilteredVaR, LGBMQuantileVaR
 from varlab.walkforward import walk_forward
-from varlab.features import make_features
+
 
 @pytest.fixture
 def returns():
@@ -40,7 +41,7 @@ def test_runs_inside_walk_forward(returns):
 
 def test_filtered_labels_are_standardised(returns):
     history = returns.iloc[:500]
-    X, y = LGBMFilteredVaR.training_data(history)
+    _X, y = LGBMFilteredVaR.training_data(history)
     vol = make_features(history)["vol_ewma"]
     d = history.index[100]
     assert y.loc[d] == pytest.approx(history.iloc[101] / vol.loc[d])
