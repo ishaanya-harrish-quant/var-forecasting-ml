@@ -15,3 +15,4 @@ Every model variant we evaluate, in order, with its out-of-sample result on ^NSE
 | 8 | 8 Dec | Historical simulation, 500-day window | 4.83% | 2.68% | 1.14% | Best 99% hit rate but WORST 99% pinball (4.678): slow to react, so too cautious in calm years and clustered hits in crises. Hit rate alone misleads |
 | 9 | 8 Dec | Normal, 250-day window | 4.71% | 2.64% | 1.75% | Pinball 11.998 / 7.714 / 4.441 |
 | 10 | 8 Dec | EWMA-normal as a class | 5.60% | 3.25% | 1.87% | Reproduces trial 1 exactly. Pinball 11.229 / 6.934 / 3.747. Vol-tracking models (EWMA, FHS, LightGBM) beat fixed-window models by 15-25% on pinball |
+| 11 | 8 Dec | QRF on EWMA-standardised returns (200 trees, min_samples_leaf 50) | 4.99% | 2.39% | 1.62% | Rule set in advance: must beat calm LightGBM at 95/97.5% AND FHS at 99%. Fails: pinball 11.226 / 6.955 / 3.784. A 1% quantile from ~50-day leaves is noisy, which adds hits. Untested idea: larger leaves (300) |

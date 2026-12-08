@@ -85,7 +85,8 @@ S queue:
       by 15-25% on pinball; historical-500 has the best 99% hit rate but the worst
       pinball, so hit rate alone misleads (trials 7-10)
 - [ ] All-11-ticker comparison script (after H's data-cleaning fix is merged)
-- [ ] Quantile Regression Forest
+- [x] Quantile Regression Forest (filtered). Not an improvement: worse than calm
+      LightGBM at 95/97.5% and FHS at 99% (trial 11)
 
 H queue:
 - [ ] Data-cleaning fix: drop zero-volume stock rows; KNOWN_BAD_ROWS (in progress)

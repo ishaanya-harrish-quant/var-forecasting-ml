@@ -15,6 +15,7 @@ dependencies = [
     "pyarrow",
     "arch",
     "lightgbm",
+    "quantile-forest",
     "scikit-learn",
     "matplotlib",
     "pyyaml",
