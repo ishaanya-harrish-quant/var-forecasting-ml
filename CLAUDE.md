@@ -91,10 +91,11 @@ S queue:
 - [ ] Run python -m varlab.compare after the cleaning fix (~1 hour)
 - [x] Quantile Regression Forest (filtered). Not an improvement: worse than calm
       LightGBM at 95/97.5% and FHS at 99% (trial 11)
+- [x] S: EDA notebook (01_stylized_facts.ipynb, figures in results/figures/), swapped
+      from H's queue. Confirms fat tails, volatility clustering, the 27 Apr 2020 cliff
 
 H queue:
-- [ ] Data-cleaning fix: drop zero-volume stock rows; KNOWN_BAD_ROWS (in progress)
-- [ ] EDA notebook (stylized facts: histogram vs normal, QQ plot, ACF of r and r^2)
+- [x] Data-cleaning fix: drop zero-volume stock rows; KNOWN_BAD_ROWS (in progress)
 - [ ] GARCH lesson, then GARCH/GJR with Student-t
 - [ ] Kupiec and Christoffersen tests
 
