@@ -13,7 +13,8 @@ but did not beat it (within ±1% on pinball loss); ML added at most 0.4% at mode
 and nothing at 99%. The factor that mattered most was **reacting quickly to changing volatility**:
 fixed-window models were 4–15% worse, and the gap grew further into the tail.
 
-<!-- TODO: key figure (relative pinball by model and VaR level) from notebooks/02_results.ipynb -->
+![Key result](results/figures/key_result_relative_pinball.png)
+*Each grey dot is one stock; black dots are averages. Left of the dashed line = better than FHS.*
 
 ---
 
@@ -128,9 +129,12 @@ Pinball loss relative to FHS (below 1 = better):
    gap grows from the 95% to the 99% level.
 2. **The tail shape matters only in the extreme tail.** EWMA-normal ties FHS at 95% and 97.5%
    but is 2.7% worse at 99%, with 1.79% hits instead of 1%: the bell curve's tails are too thin.
-3. **ML matches but doesn't beat a strong classical baseline.** Regularised LightGBM's 2.3% edge
-   at 95% on NIFTY shrank to 0.4% across all 11 stocks. At 99% there are only ~30 tail days in
-   each training set, too few for ML to learn from, and pooling all history (FHS) wins.
+3. **ML matches but doesn't beat a strong classical baseline.** Regularised LightGBM beats FHS
+   on 8 of 11 stocks at 95%, 6 at 97.5% and 4 at 99%, always by small margins. Even 8 of 11
+   would happen about 11% of the time if the two were equally good, so it is suggestive, not
+   proof. Its 2.3% edge at 95% on NIFTY shrank to 0.4% across all stocks. At 99% there are
+   only ~30 tail days in each training set, too few for ML, and pooling all history (FHS) wins.
+   The quantile regression forest beat FHS on just 1 stock at each level.
 4. **Hit rate alone misleads.** Historical-500 has a respectable 99% hit rate (1.23%) but the
    worst 99% pinball: it's too cautious in calm years and too slow when crises start.
 
