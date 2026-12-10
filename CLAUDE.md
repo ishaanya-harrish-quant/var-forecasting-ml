@@ -93,6 +93,7 @@ S queue:
       LightGBM at 95/97.5% and FHS at 99% (trial 11)
 - [x] S: EDA notebook (01_stylized_facts.ipynb, figures in results/figures/), swapped
       from H's queue. Confirms fat tails, volatility clustering, the 27 Apr 2020 cliff
+- [x] README first draft (TODOs: key figure, GARCH rows, Kupiec/Christoffersen, contributions)
 
 H queue:
 - [x] Data-cleaning fix: drop zero-volume stock rows; KNOWN_BAD_ROWS (in progress)
