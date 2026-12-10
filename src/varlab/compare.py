@@ -7,6 +7,7 @@ import pandas as pd
 from varlab.data import TICKERS, _file_name, load_prices
 from varlab.models.classical import EWMANormalVaR, HistoricalVaR, NormalVaR
 from varlab.models.fhs import FHSVaR
+from varlab.models.garch import GARCHVaR
 from varlab.models.ml_quantile import LGBMFilteredVaR
 from varlab.models.qrf import QRFFilteredVaR
 from varlab.returns import log_returns
@@ -26,6 +27,8 @@ MODELS = {
     "fhs": FHSVaR,
     "lgbm_calm": lambda: LGBMFilteredVaR(params=CALM_LGBM),
     "qrf_filtered": QRFFilteredVaR,
+    "garch_t": GARCHVaR,
+    "gjr_t": lambda: GARCHVaR(gjr=True),
 }
 
 

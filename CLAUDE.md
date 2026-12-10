@@ -96,7 +96,8 @@ S queue:
 
 H queue:
 - [x] Data-cleaning fix: drop zero-volume stock rows; KNOWN_BAD_ROWS (in progress)
-- [ ] GARCH lesson, then GARCH/GJR with Student-t
+- [x] GARCH lesson, then GARCH/GJR with Student-t. On ^NSEI, GJR-t beats FHS by 3-4%
+      on pinball at every level (99% hits 1.22%); plain GARCH-t doesn't (trials 13-14)
 - [ ] Kupiec and Christoffersen tests
 
 To understand later (catch-up lessons before CV/interviews):
