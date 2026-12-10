@@ -94,6 +94,8 @@ are refitted on a schedule (ML every 63 days, GARCH every 21 days on the last 1,
 - **Hit rate:** how often the loss exceeded VaR (should be 5% / 2.5% / 1%).
 - **Pinball (quantile) loss:** scores every day's forecast, not just the hits; lower is better.
   We report it relative to FHS, averaged over per-stock ratios, so volatile stocks don't dominate.
+- **Diebold–Mariano test:** is a model's average pinball loss significantly different from
+  FHS's on a given stock? Uses Newey–West standard errors because bad days cluster.
 - **Kupiec and Christoffersen tests:** <!-- TODO: right number of hits / no clustering of hits -->
 
 ## Results
@@ -121,6 +123,12 @@ Pinball loss relative to FHS (below 1 = better):
 | Normal 250 | 1.037 | 1.059 | 1.123 |
 | Historical 250 | 1.038 | 1.075 | 1.110 |
 | Historical 500 | 1.046 | 1.080 | 1.153 |
+
+**Statistical significance (Diebold–Mariano, 5% level):** across 198 tests (6 models ×
+11 stocks × 3 VaR levels), **no model was significantly better than FHS on any stock at
+any level**, while 37 results were significantly worse. With 198 tests, about 10 significant
+results would be expected by chance, split roughly evenly; 0 better versus 37 worse is not
+chance. LightGBM's wins over FHS are all within noise.
 
 <!-- TODO: GARCH-t, GJR-t rows; Kupiec/Christoffersen pass rates -->
 
@@ -157,8 +165,9 @@ Pinball loss relative to FHS (below 1 = better):
 ## Limitations and next steps
 
 - Results cover 11 large, liquid stocks; smaller stocks or other asset classes may differ.
-- We haven't tested whether the small differences between the top models are statistically
-  significant (e.g. with a Diebold–Mariano test).
+- Diebold–Mariano tests are run per stock, and daily losses are noisy, so even 4–15% average
+  differences are only significant on some stocks. A pooled test across all stocks would
+  have more power.
 - Expected Shortfall is forecast but not yet formally backtested.
 - Untested ideas: larger leaves for the forest; features from other markets (e.g. index
   volatility for single stocks).

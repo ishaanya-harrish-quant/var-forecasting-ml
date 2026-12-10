@@ -89,6 +89,8 @@ S queue:
 - [x] All-11-ticker comparison script (varlab/compare.py): caches forecasts,
       builds results tables. NOT YET RUN: waiting for H's data-cleaning fix
 - [x] Ran python -m varlab.compare: results/tables/all_results.csv (trial 12)
+- [x] Diebold-Mariano test (scoring.py, compare.dm_vs_baseline): 0 of 198 tests significantly
+      better than FHS, 37 significantly worse; LightGBM's wins are within noise
 - [x] Quantile Regression Forest (filtered). Not an improvement: worse than calm
       LightGBM at 95/97.5% and FHS at 99% (trial 11)
 - [x] S: EDA notebook (01_stylized_facts.ipynb, figures in results/figures/), swapped

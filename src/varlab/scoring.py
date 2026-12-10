@@ -2,6 +2,7 @@
 
 import numpy as np
 import pandas as pd
+from scipy.stats import norm
 
 
 def pinball_loss(realized: pd.Series, quantile: pd.Series, alpha: float) -> float:
@@ -33,3 +34,30 @@ def summarize(out: pd.DataFrame, alphas=(0.05, 0.025, 0.01)) -> pd.DataFrame:
             "pinball_bps": round(pinball_loss(y, q, a) * 1e4, 3),
         })
     return pd.DataFrame(rows).set_index("var_level")
+
+def pinball_series(realized: pd.Series, quantile: pd.Series, alpha: float) -> pd.Series:
+    """Pinball loss for each day separately (pinball_loss is its average)."""
+    diff = realized - quantile
+    return pd.Series(np.where(diff < 0, (alpha - 1) * diff, alpha * diff), index=realized.index)
+
+
+def diebold_mariano(loss_a: pd.Series, loss_b: pd.Series, lags: int | None = None):
+    """Diebold-Mariano test: is model A's average loss different from model B's?
+
+    Returns (statistic, two-sided p-value). Negative statistic = A has lower loss (A better).
+    Uses a Newey-West long-run variance because loss differences are autocorrelated
+    (bad days cluster), which a plain t-test would ignore.
+    """
+    d = (loss_a - loss_b).dropna().to_numpy()
+    n = len(d)
+    u = d - d.mean()
+    if lags is None:
+        lags = int(4 * (n / 100) ** (2 / 9))  # a standard rule of thumb
+    lrv = u @ u / n
+    for k in range(1, lags + 1):
+        weight = 1 - k / (lags + 1)          # Bartlett weights: nearer lags count more
+        lrv += 2 * weight * (u[k:] @ u[:-k]) / n
+    if lrv <= 0:
+        return 0.0, 1.0                      # identical losses: no evidence either way
+    stat = d.mean() / np.sqrt(lrv / n)
+    return float(stat), float(2 * (1 - norm.cdf(abs(stat))))

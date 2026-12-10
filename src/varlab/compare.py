@@ -10,7 +10,7 @@ from varlab.models.fhs import FHSVaR
 from varlab.models.ml_quantile import LGBMFilteredVaR
 from varlab.models.qrf import QRFFilteredVaR
 from varlab.returns import log_returns
-from varlab.scoring import summarize
+from varlab.scoring import diebold_mariano, pinball_series, summarize
 from varlab.walkforward import walk_forward
 
 START = "2016-01-01"
@@ -64,6 +64,24 @@ def relative_to(table: pd.DataFrame, baseline: str = "fhs") -> pd.DataFrame:
     """
     pin = table["pinball_bps"].unstack("model")
     return pin.div(pin[baseline], axis=0)
+
+def dm_vs_baseline(tickers, models=MODELS, baseline: str = "fhs", folder=FORECAST_DIR,
+                   alphas=(0.05, 0.025, 0.01)) -> pd.DataFrame:
+    """Diebold-Mariano test of every model against the baseline, per stock and VaR level."""
+    rows = []
+    for ticker in tickers:
+        base = pd.read_parquet(_path(folder, baseline, ticker))
+        for name in models:
+            if name == baseline:
+                continue
+            f = pd.read_parquet(_path(folder, name, ticker))
+            for a in alphas:
+                loss_model = pinball_series(f["realized"], f[f"q{a}"], a)
+                loss_base = pinball_series(base["realized"], base[f"q{a}"], a)
+                stat, p = diebold_mariano(loss_model, loss_base)
+                rows.append({"model": name, "ticker": ticker, "var_level": f"{1 - a:.1%}",
+                             "dm_stat": stat, "p_value": p})
+    return pd.DataFrame(rows).set_index(["model", "ticker", "var_level"])
 
 
 if __name__ == "__main__":
