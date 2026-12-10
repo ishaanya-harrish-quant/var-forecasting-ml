@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-from varlab.compare import relative_to, results_table, run_all
+from varlab.compare import dm_vs_baseline, relative_to, results_table, run_all
 from varlab.models.classical import HistoricalVaR, NormalVaR
 
 MODELS = {"hist": lambda: HistoricalVaR(50), "fhs": lambda: NormalVaR(50)}
@@ -32,3 +32,10 @@ def test_results_and_relative_tables(tmp_path):
     assert len(table) == 2 * 2 * 3  # models x tickers x VaR levels
     rel = relative_to(table)
     assert (rel["fhs"] == 1.0).all()  # the baseline relative to itself
+
+def test_dm_vs_baseline_table(tmp_path):
+    returns = make_returns()
+    run_all(returns, MODELS, returns.index[250], tmp_path)
+    dm = dm_vs_baseline(["AAA", "BBB"], MODELS, "fhs", tmp_path)
+    assert len(dm) == 1 * 2 * 3        # 1 non-baseline model x 2 tickers x 3 levels
+    assert dm["p_value"].between(0, 1).all()
